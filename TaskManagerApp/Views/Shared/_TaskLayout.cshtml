@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — Task Manager</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="logo" asp-controller="Notes" asp-action="Index">Task Manager</a>
+
+        <nav class="nav">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="user">@User.Identity.Name</span>
+                <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-red">Вийти</button>
+                </form>
+            }
+            else
+            {
+                <a class="btn btn-white" asp-controller="Account" asp-action="Login">Вхід</a>
+                <a class="btn btn-blue" asp-controller="Account" asp-action="Register">Реєстрація</a>
+            }
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+</body>
+</html>

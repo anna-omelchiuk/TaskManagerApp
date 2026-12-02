@@ -1,0 +1,65 @@
+﻿@model List<Note>
+@{
+    Layout = "_TaskLayout";
+    ViewData["Title"] = "Мої нотатки";
+    var search = ViewData["Search"] as string;
+}
+
+<div class="layout">
+
+    <section class="card">
+        <h2>Нова нотатка</h2>
+
+        @if (TempData["Error"] != null)
+        {
+            <p class="error">@TempData["Error"]</p>
+        }
+
+        <form asp-action="Create" method="post">
+            <label for="title">Заголовок</label>
+            <input id="title" name="title" maxlength="100" required />
+
+            <label for="text">Текст</label>
+            <textarea id="text" name="text" rows="5"></textarea>
+
+            <button type="submit" class="btn btn-green full">Додати</button>
+        </form>
+    </section>
+
+    <section>
+        <form asp-action="Index" method="get" class="search">
+            <input name="search" value="@search" placeholder="Пошук нотаток..." />
+            <button type="submit" class="btn btn-blue">Знайти</button>
+            @if (!string.IsNullOrEmpty(search))
+            {
+                <a class="btn btn-white" asp-action="Index">Скинути</a>
+            }
+        </form>
+
+        <p class="muted">Знайдено нотаток: @Model.Count</p>
+
+        @if (Model.Count == 0)
+        {
+            <div class="card empty">Нотаток поки немає.</div>
+        }
+
+        @foreach (var note in Model)
+        {
+            <article class="note">
+                <div class="note-head">
+                    <h3>@note.Title</h3>
+                    <form asp-action="Delete" asp-route-id="@note.Id" method="post"
+                          onsubmit="return confirm('Видалити нотатку?');">
+                        <button type="submit" class="btn btn-red small">Видалити</button>
+                    </form>
+                </div>
+                @if (!string.IsNullOrEmpty(note.Text))
+                {
+                    <p>@note.Text</p>
+                }
+                <time>@note.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</time>
+            </article>
+        }
+    </section>
+
+</div>

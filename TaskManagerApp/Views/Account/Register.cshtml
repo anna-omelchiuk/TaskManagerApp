@@ -1,0 +1,29 @@
+﻿@model RegisterViewModel
+@{
+    Layout = "_TaskLayout";
+    ViewData["Title"] = "Реєстрація";
+}
+
+<div class="card auth">
+    <h1>Реєстрація</h1>
+
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="error"></span>
+
+        <label asp-for="Password"></label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password" class="error"></span>
+
+        <label asp-for="ConfirmPassword"></label>
+        <input asp-for="ConfirmPassword" />
+        <span asp-validation-for="ConfirmPassword" class="error"></span>
+
+        <button type="submit" class="btn btn-green full">Зареєструватися</button>
+    </form>
+
+    <p class="muted">Вже є акаунт? <a asp-action="Login">Увійти</a></p>
+</div>
